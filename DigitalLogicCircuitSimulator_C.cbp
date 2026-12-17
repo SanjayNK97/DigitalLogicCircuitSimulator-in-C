@@ -6,10 +6,10 @@
 		<Option pch_mode="2" />
 		<Option compiler="gcc" />
 		<Build>
-			<Target title="Debug">
-				<Option output="bin/Debug/DigitalLogicCircuitSimulator_C" prefix_auto="1" extension_auto="1" />
-				<Option object_output="obj/Debug/" />
-				<Option type="1" />
+			<Target title="GUI_Debug">
+				<Option output="bin/GUI_Debug/DigitalLogicCircuitSimulator_C" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/GUI_Debug/" />
+				<Option type="0" />
 				<Option compiler="gcc" />
 				<Compiler>
 					<Add option="-g" />
@@ -18,10 +18,31 @@
 					<Add option="-std=c99" />
 					<Add directory="include" />
 				</Compiler>
+				<Linker>
+					<Add library="gdi32" />
+					<Add library="user32" />
+				</Linker>
 			</Target>
-			<Target title="Release">
-				<Option output="bin/Release/DigitalLogicCircuitSimulator_C" prefix_auto="1" extension_auto="1" />
-				<Option object_output="obj/Release/" />
+			<Target title="GUI_Release">
+				<Option output="bin/GUI_Release/DigitalLogicCircuitSimulator_C" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/GUI_Release/" />
+				<Option type="0" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-O2" />
+					<Add option="-Wall" />
+					<Add option="-Wextra" />
+					<Add option="-std=c99" />
+					<Add directory="include" />
+				</Compiler>
+				<Linker>
+					<Add library="gdi32" />
+					<Add library="user32" />
+				</Linker>
+			</Target>
+			<Target title="CLI_Console">
+				<Option output="bin/CLI_Console/DigitalLogicCircuitSimulator_CLI" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/CLI_Console/" />
 				<Option type="1" />
 				<Option compiler="gcc" />
 				<Compiler>
@@ -35,7 +56,13 @@
 		</Build>
 		<Unit filename="include/circuit.h" />
 		<Unit filename="src/circuit_graph.c" />
-		<Unit filename="src/main.c" />
+		<Unit filename="src/gui_win32.c">
+			<Option target="GUI_Debug" />
+			<Option target="GUI_Release" />
+		</Unit>
+		<Unit filename="src/main.c">
+			<Option target="CLI_Console" />
+		</Unit>
 		<Unit filename="src/stack_expr.c" />
 		<Extensions>
 			<lib_finder disable_auto="1" />
